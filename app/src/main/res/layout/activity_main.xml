@@ -30,6 +30,12 @@
             android:text="เปิดการอ่านออกเสียง"
             android:textSize="18sp" />
 
+        <Button
+            android:id="@+id/contactsButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" />
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

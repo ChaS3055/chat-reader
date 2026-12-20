@@ -29,6 +29,10 @@ class MainActivity : Activity() {
             startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
         }
 
+        findViewById<Button>(R.id.contactsButton).setOnClickListener {
+            startActivity(Intent(this, ContactsActivity::class.java))
+        }
+
         findViewById<Switch>(R.id.enabledSwitch).apply {
             isChecked = prefs.enabled
             setOnCheckedChangeListener { _, on -> prefs.enabled = on }
@@ -100,6 +104,9 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        findViewById<Button>(R.id.contactsButton).text =
+            if (prefs.onlySelected) "👥 เลือกคนที่จะอ่าน (อ่านเฉพาะ ${ContactStore(this).selectedCount()} รายการ)"
+            else "👥 เลือกคนที่จะอ่าน / ตั้งชื่อเล่น (ตอนนี้อ่านทุกคน)"
         val status = findViewById<TextView>(R.id.statusText)
         if (hasNotificationAccess()) {
             status.text = "✅ พร้อมใช้งาน: แอปได้รับสิทธิ์อ่านการแจ้งเตือนแล้ว"

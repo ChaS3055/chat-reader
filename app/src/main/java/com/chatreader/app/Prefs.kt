@@ -34,6 +34,11 @@ class Prefs(context: Context) {
         get() = sp.getString("mute_words", "") ?: ""
         set(v) = sp.edit().putString("mute_words", v).apply()
 
+    /** true = อ่านเฉพาะคน/กลุ่มที่เลือก, false = อ่านทุกคน */
+    var onlySelected: Boolean
+        get() = sp.getBoolean("only_selected", false)
+        set(v) = sp.edit().putBoolean("only_selected", v).apply()
+
     fun isAppEnabled(pkg: String): Boolean = sp.getBoolean("app_$pkg", true)
     fun setAppEnabled(pkg: String, on: Boolean) = sp.edit().putBoolean("app_$pkg", on).apply()
 
