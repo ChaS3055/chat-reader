@@ -4,6 +4,8 @@ on:
   push:
     branches: ["**"]
     tags: ["v*"]
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -27,13 +29,17 @@ jobs:
         with:
           name: ChatReader-apk
           path: ChatReader.apk
-      - name: Publish release (tags only)
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Attach APK to release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" ChatReader.apk --clobber --repo "$GITHUB_REPOSITORY"
+      - name: Publish release (tag push)
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" ChatReader.apk \
             --repo "$GITHUB_REPOSITORY" \
             --title "อ่านแชทให้ฟัง $GITHUB_REF_NAME" \
-            --notes "ดาวน์โหลด ChatReader.apk แล้วกดติดตั้งบนมือถือ Android (อนุญาต 'ติดตั้งแอปที่ไม่รู้จัก')" \
-            --prerelease
+            --notes "ดาวน์โหลด ChatReader.apk แล้วกดติดตั้งบนมือถือ Android (อนุญาต 'ติดตั้งแอปที่ไม่รู้จัก')"
