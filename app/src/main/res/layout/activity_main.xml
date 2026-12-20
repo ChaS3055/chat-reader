@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="12dp"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/permissionButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="เปิดสิทธิ์อ่านการแจ้งเตือน" />
+
+        <Switch
+            android:id="@+id/enabledSwitch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="เปิดการอ่านออกเสียง"
+            android:textSize="18sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="อ่านข้อความจากแอป"
+            android:textStyle="bold"
+            android:textSize="16sp" />
+
+        <CheckBox android:id="@+id/appLine" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="LINE" />
+        <CheckBox android:id="@+id/appMessenger" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Messenger" />
+        <CheckBox android:id="@+id/appFacebook" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Facebook" />
+        <CheckBox android:id="@+id/appInstagram" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Instagram" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="ตัวเลือก"
+            android:textStyle="bold"
+            android:textSize="16sp" />
+
+        <CheckBox android:id="@+id/headphonesOnly" android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="อ่านเฉพาะตอนต่อหูฟัง / บลูทูธ" />
+        <CheckBox android:id="@+id/readSender" android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="อ่านชื่อผู้ส่งและชื่อแอป" />
+
+        <TextView
+            android:id="@+id/rateLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" />
+        <SeekBar
+            android:id="@+id/rateSeek"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="15" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="ไม่อ่านแชทที่มีคำเหล่านี้ในชื่อ (คั่นด้วย ,)" />
+        <EditText
+            android:id="@+id/muteWords"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="เช่น กลุ่มงาน, ขายของ"
+            android:inputType="text" />
+
+        <Button
+            android:id="@+id/testButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="ทดสอบเสียง" />
+
+        <Button
+            android:id="@+id/ttsSettingsButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ตั้งค่าเสียงพูด (ดาวน์โหลดเสียงภาษาไทย)" />
+    </LinearLayout>
+</ScrollView>
